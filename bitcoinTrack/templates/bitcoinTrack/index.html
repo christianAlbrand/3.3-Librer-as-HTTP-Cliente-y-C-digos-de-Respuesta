@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mercado Global Cripto</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'bitcoinTrack/styles.css' %}">
+</head>
+<body>
+    <h1>Mercado Global de Criptomonedas</h1>
+    <form method="get">
+        <button type="submit">Actualizar datos</button>
+    </form>
+
+    <div class="resultado">
+        <h2>Resultado de la API</h2>
+        <p><strong>Código de respuesta HTTP:</strong> {{ status_code }}</p>
+        <p><strong>Mensaje:</strong> {{ message }}</p>
+
+        {% if data %}
+            <ul>
+                <li>Capitalización de mercado (USD): {{ data.market_cap_usd }}</li>
+                <li>Volumen 24h (USD): {{ data.volume_24h_usd }}</li>
+                <li>Dominancia BTC (%): {{ data.btc_dominance_percentage }}</li>
+                <li>Fecha del ATH de capitalización de mercado BTC: {{ data.btc_market_cap_date }}</li>
+            </ul>
+        {% endif %}
+    </div>
+
+    <div class="resumen">
+        <h2>Resumen sobre manejo de errores en aplicaciones web</h2>
+        <p>El manejo de errores en aplicaciones web es crucial para garantizar una buena experiencia de usuario y mantener la seguridad de la aplicación. Los códigos de respuesta HTTP permiten identificar rápidamente el estado de una solicitud: por ejemplo, un 200 indica éxito, un 404 que el recurso no existe, y un 500 un error interno del servidor.</p>
+        <p>No manejar correctamente los errores puede provocar confusión en el usuario, pérdida de datos o vulnerabilidades de seguridad. Implementar un control adecuado de errores ayuda a comunicar al usuario qué sucedió y permite al desarrollador depurar y solucionar problemas de manera eficiente.</p>
+        <p>Durante esta implementación en Django, aprendí que capturar excepciones y validar códigos de respuesta mejora la confiabilidad de la app y evita que errores inesperados afecten la interfaz.</p>
+    </div>
+</body>
+</html>

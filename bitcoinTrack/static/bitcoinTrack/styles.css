@@ -1,0 +1,25 @@
+/* crypto_app/static/crypto_app/estilo.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.resumen {
+    margin-top: 40px;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+button {
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
